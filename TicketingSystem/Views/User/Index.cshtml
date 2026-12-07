@@ -1,0 +1,277 @@
+@model IEnumerable<Shared.Models.UserEditViewModel>
+
+@{
+    ViewData["Title"] = "Users";
+
+    var totalUsers = Model.Count();
+    var activeUsers = Model.Count(u => u.IsActive);
+    var inactiveUsers = totalUsers - activeUsers;
+}
+
+<div class="page-header-custom">
+
+    <div>
+        <h1 class="page-title-custom">
+            <i class="bi bi-people me-2"></i>
+            Users
+        </h1>
+
+        <p class="page-subtitle-custom">
+            Manage users and their roles in the ticketing system.
+        </p>
+    </div>
+
+    <div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus me-1"></i>
+            New User
+        </a>
+    </div>
+
+</div>
+
+
+<!-- Summary Cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <div class="summary-label">
+                    Total Users
+                </div>
+
+                <div class="summary-number">
+                    @totalUsers
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon active-icon">
+                <i class="bi bi-person-check"></i>
+            </div>
+
+            <div>
+                <div class="summary-label">
+                    Active Users
+                </div>
+
+                <div class="summary-number">
+                    @activeUsers
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="summary-card">
+
+            <div class="summary-icon inactive-icon">
+                <i class="bi bi-person-x"></i>
+            </div>
+
+            <div>
+                <div class="summary-label">
+                    Inactive Users
+                </div>
+
+                <div class="summary-number">
+                    @inactiveUsers
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Users Table -->
+
+<div class="content-card">
+
+    <div class="content-card-header">
+
+        <div>
+            <h5 class="mb-1">
+                User List
+            </h5>
+
+            <p class="text-muted mb-0">
+                All registered users
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table custom-table align-middle mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+
+                        <td class="text-muted">
+                            @user.Id
+                        </td>
+
+
+                        <td>
+
+                            <div class="user-name-cell">
+
+                                <div class="user-avatar">
+                                    @user.FullName.Substring(0, 1).ToUpper()
+                                </div>
+
+                                <div>
+                                    <div class="fw-semibold">
+                                        @user.FullName
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <a href="mailto:@user.Email"
+                               class="email-link">
+
+                                @user.Email
+
+                            </a>
+
+                        </td>
+
+
+                        <td>
+
+                            @{
+                                var roleName = user.Role.ToString();
+
+                                if (roleName == "BusinessAnalyst")
+                                {
+                                    roleName = "Business Analyst";
+                                }
+                            }
+
+                            <span class="role-badge">
+                                @roleName
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            @if (user.IsActive)
+                            {
+                                <span class="status-badge status-active">
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge status-inactive">
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Inactive
+                                </span>
+                            }
+
+                        </td>
+
+
+                        <td>
+                            @user.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                        </td>
+
+
+                        <td class="text-end">
+
+                            <div class="action-buttons">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-light"
+                                   title="View Details">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </a>
+
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-light"
+                                   title="Edit">
+
+                                    <i class="bi bi-pencil"></i>
+
+                                </a>
+
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-light action-delete"
+                                   title="Delete">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

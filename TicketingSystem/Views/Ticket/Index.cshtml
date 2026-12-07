@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Tickets";
+}
+
+<div class="page-header-custom">
+    <div>
+        <div class="page-eyebrow">TICKET MANAGEMENT</div>
+        <h1 class="page-title-custom">
+            <i class="bi bi-ticket-perforated me-2"></i>
+            Tickets
+        </h1>
+        <p class="page-subtitle-custom">Manage and track system tickets.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>
+        Create Ticket
+    </a>
+</div>
+
+<form id="ticket-antiforgery-token" class="d-none">
+    @Html.AntiForgeryToken()
+</form>
+
+<div id="ticket-list-error" class="alert alert-danger d-none" role="alert"></div>
+
+<div id="ticket-list" aria-live="polite">
+    <div class="content-card">
+        <div class="p-4 text-center text-muted">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Loading tickets...
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+
+    const requestVerificationToken = $("#ticket-antiforgery-token input[name='__RequestVerificationToken']").val();
+
+
+        function loadTickets() {
+
+                $.ajax({
+                    url: "@Url.Action("GetTicketList", "Ticket")",
+                    type: "GET"
+                })
+                    .done(function (result) {
+
+                        const ticketListHtml = $("#ticket-list");
+
+                        // add the partial view in the html tag with id (ticket-list)
+                        ticketListHtml.html(result);
+                    })
+                    .fail(function () {
+                        showError("Tickets could not be loaded. Please refresh the page and try again.");
+                    });
+            }
+
+
+        $(document).ready(function () {
+
+            loadTickets();
+
+                        $(document).on("click", ".js-delete-ticket", function () {
+
+                const button = $(this);
+                const ticketId = button.data("ticket-id");
+
+                if (!window.confirm("Are you sure you want to delete this ticket?")) {
+                    return;
+                }
+
+                $.ajax({
+                    url: "@Url.Action("DeleteAjax", "Ticket")?id=" + ticketId,
+                    type: "POST",
+
+                    headers: {
+                        "RequestVerificationToken": requestVerificationToken
+                    },
+
+                })
+                    .done(function (result) {
+                        debugger;
+                        if (result == true) {
+                            loadTickets();
+                            return;
+                        }
+
+                        // this function used to show error if exist
+                        showError("The ticket could not be deleted.");
+                    })
+                    .fail(function (xhr) {
+                        const message = xhr.responseJSON && xhr.responseJSON.message
+                            ? xhr.responseJSON.message
+                            : "The ticket could not be deleted. Please try again.";
+
+
+                        // this function used to show error if exist
+                        showError(message);
+                    })
+
+            });
+
+        });
+
+
+    function showError(message) {
+        $("#ticket-list-error").text(message).removeClass("d-none");
+    }
+</script>

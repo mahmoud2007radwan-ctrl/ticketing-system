@@ -1,0 +1,141 @@
+@model Shared.Models.TicketIndexViewModel
+
+<div class="content-card">
+    <div class="content-card-header">
+        <div>
+            <h5 class="mb-1">
+                <i class="bi bi-ticket-perforated me-2"></i>
+                Ticket List
+            </h5>
+            <p class="text-muted mb-0">View and manage tickets.</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created By</th>
+                    <th>Assigned To</th>
+                    <th>Created Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Tickets.Any())
+                {
+                    <tr>
+                        <td colspan="7">
+                            <div class="ticket-empty-state">
+                                <div class="ticket-empty-icon"><i class="bi bi-ticket-perforated"></i></div>
+                                <h5>No Tickets Found</h5>
+                                <p>There are currently no tickets to display.</p>
+                                <a asp-action="Create" class="btn btn-primary">
+                                    <i class="bi bi-plus-lg me-1"></i>
+                                    Create Ticket
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model.Tickets)
+                    {
+                        var createdBy = Model.Users.FirstOrDefault(user => user.Id == item.CreatedByUserId)?.FullName ?? "Unknown User";
+                        var assignedTo = item.AssignedToUserId.HasValue
+                            ? Model.Users.FirstOrDefault(user => user.Id == item.AssignedToUserId.Value)?.FullName ?? "Unknown User"
+                            : null;
+
+                        <tr data-ticket-row-id="@item.Id">
+                            <td>
+                                <div class="ticket-name-cell">
+                                    <div class="ticket-avatar"><i class="bi bi-ticket-perforated"></i></div>
+                                    <div>
+                                        <div class="ticket-name">@item.Title</div>
+                                        <div class="ticket-number">Ticket #@item.Id</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @switch (item.Priority)
+                                {
+                                    case Shared.Enums.TicketPriority.Low:
+                                        <span class="ticket-priority-badge priority-low"><span class="priority-dot"></span>Low</span>
+                                        break;
+                                    case Shared.Enums.TicketPriority.Medium:
+                                        <span class="ticket-priority-badge priority-medium"><span class="priority-dot"></span>Medium</span>
+                                        break;
+                                    case Shared.Enums.TicketPriority.High:
+                                        <span class="ticket-priority-badge priority-high"><span class="priority-dot"></span>High</span>
+                                        break;
+                                    case Shared.Enums.TicketPriority.Critical:
+                                        <span class="ticket-priority-badge priority-critical"><span class="priority-dot"></span>Critical</span>
+                                        break;
+                                }
+                            </td>
+                            <td>
+                                @switch (item.Status)
+                                {
+                                    case Shared.Enums.TicketStatus.Open:
+                                        <span class="ticket-status-badge ticket-status-open"><span class="status-dot"></span>Open</span>
+                                        break;
+                                    case Shared.Enums.TicketStatus.InProgress:
+                                        <span class="ticket-status-badge ticket-status-progress"><span class="status-dot"></span>In Progress</span>
+                                        break;
+                                    case Shared.Enums.TicketStatus.Resolved:
+                                        <span class="ticket-status-badge ticket-status-resolved"><span class="status-dot"></span>Resolved</span>
+                                        break;
+                                    case Shared.Enums.TicketStatus.Closed:
+                                        <span class="ticket-status-badge ticket-status-closed"><span class="status-dot"></span>Closed</span>
+                                        break;
+                                }
+                            </td>
+                            <td>
+                                <div class="ticket-user-id">
+                                    <span class="user-id-icon"><i class="bi bi-person"></i></span>
+                                    <span>@createdBy</span>
+                                </div>
+                            </td>
+                            <td>
+                                @if (assignedTo != null)
+                                {
+                                    <div class="ticket-user-id">
+                                        <span class="user-id-icon"><i class="bi bi-person-check"></i></span>
+                                        <span>@assignedTo</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="unassigned-label"><i class="bi bi-person-dash me-1"></i>Unassigned</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="ticket-date-cell">
+                                    <span class="ticket-date">@item.CreatedDate.ToString("dd MMM yyyy")</span>
+                                    <span class="ticket-time">@item.CreatedDate.ToString("hh:mm tt")</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="ticket-action-buttons">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="ticket-action view-action" title="View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="ticket-action edit-action" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="ticket-action delete-action js-delete-ticket" data-ticket-id="@item.Id" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

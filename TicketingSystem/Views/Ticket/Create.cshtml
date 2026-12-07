@@ -1,0 +1,557 @@
+@model Shared.Models.TicketCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Ticket";
+}
+
+<div class="ticket-create-page">
+
+    <!-- =========================
+         PAGE HEADER
+         ========================= -->
+
+    @if (ViewBag.CreationSuccessMessage != null && ViewBag.CreationSuccessMessage != "")
+            {
+                <span class="alert alert-success">@ViewBag.CreationSuccessMessage</span>
+
+
+<a href="/Ticket/Index">Back </a>
+}
+else
+            {
+
+            
+    <div class="ticket-page-header">
+
+        <div>
+            <div class="ticket-eyebrow">
+                TICKET MANAGEMENT
+            </div>
+
+            <h1 class="ticket-page-title">
+                <i class="bi bi-ticket-perforated"></i>
+                Create Ticket
+            </h1>
+
+            <p class="ticket-page-subtitle">
+                Create a new support ticket and provide the information needed
+                for your team to handle the request.
+            </p>
+        </div>
+
+        <div>
+            <a asp-action="Index"
+               class="btn btn-outline-secondary ticket-back-button">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Tickets
+
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <div class="row g-4 align-items-start">
+
+
+        <!-- =========================
+             LEFT - CREATE FORM
+             ========================= -->
+
+        <div class="col-xl-8 col-lg-8">
+
+            <div class="ticket-card">
+
+                <!-- Card Header -->
+
+                <div class="ticket-card-header">
+
+                    <div class="ticket-card-icon">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+
+                    <div>
+                        <h2>
+                            Ticket Information
+                        </h2>
+
+                        <p>
+                            Enter the details of the issue or request.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Form -->
+
+                <div class="ticket-card-body">
+
+                    <form asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+
+                        <!-- Validation -->
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger">
+                        </div>
+
+
+                        <!-- =========================
+                             TITLE
+                             ========================= -->
+
+                        <div class="form-section">
+
+                            <label asp-for="Title"
+                                   class="ticket-label">
+
+                                Ticket Title
+
+                                <span class="required-star">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <input asp-for="Title"
+                                   class="form-control ticket-input"
+                                   placeholder="Example: Login page is not working" />
+
+                            <span asp-validation-for="Title"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="ticket-help">
+                                Use a short and descriptive title.
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             DESCRIPTION
+                             ========================= -->
+
+                        <div class="form-section">
+
+                            <label asp-for="Description"
+                                   class="ticket-label">
+
+                                Description
+
+                                <span class="required-star">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control ticket-textarea"
+                                      rows="7"
+                                      placeholder="Describe the problem, request, or issue in detail..."></textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="ticket-help">
+                                Include enough information for the assigned team member
+                                to understand the issue.
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             PRIORITY + CREATED BY
+                             ========================= -->
+
+                        <div class="row g-4">
+
+                            <!-- Priority -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Priority"
+                                       class="ticket-label">
+
+                                    Priority
+
+                                    <span class="required-star">
+                                        *
+                                    </span>
+
+                                </label>
+
+                                <select asp-for="Priority"
+                                        class="form-select ticket-input"
+                                        asp-items="Html.GetEnumSelectList<Shared.Enums.TicketPriority>()">
+
+                                    <option value="">
+                                        -- Select Priority --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="Priority"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- Created By -->
+
+                            <div class="col-md-6">
+
+                                <label class="ticket-label">
+                                    Created By
+                                </label>
+
+                                <div class="created-user-box">
+
+                                    <div class="created-user-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+
+                                    <div>
+                                        <div class="created-user-name">
+                                            @Context.Session.GetString("FullName")
+                                        </div>
+
+                                        <div class="created-user-label">
+                                            Current logged-in user
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             ASSIGNMENT
+                             ========================= -->
+
+                        <div class="form-section assignment-section">
+
+                            <div class="section-mini-header">
+
+                                <div class="section-mini-icon">
+                                    <i class="bi bi-person-check"></i>
+                                </div>
+
+                                <div>
+                                    <div class="section-mini-title">
+                                        Assignment
+                                    </div>
+
+                                    <div class="section-mini-text">
+                                        Choose the team member responsible for this ticket.
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <label asp-for="AssignedToUserId"
+                                   class="ticket-label">
+
+                                Assign To
+
+                            </label>
+
+                            <select asp-for="AssignedToUserId"
+                                    class="form-select">
+
+                                <option value="">
+                                    -- Not Assigned --
+                                </option>
+
+                                @foreach (var user in Model.Users)
+                                {
+                                    <option value="@user.Id">
+                                        @user.Name
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="AssignedToUserId"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="ticket-help">
+                                Only active users can be assigned to tickets.
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             INITIAL STATUS
+                             ========================= -->
+
+                        <div class="initial-status-box">
+
+                            <div class="initial-status-icon">
+                                <i class="bi bi-circle-fill"></i>
+                            </div>
+
+                            <div class="initial-status-content">
+
+                                <div class="initial-status-label">
+                                    Initial Status
+                                </div>
+
+                                <div class="initial-status-row">
+
+                                    <span class="status-badge status-open">
+                                        Open
+                                    </span>
+
+                                    <span class="initial-status-text">
+                                        New tickets automatically start with Open status.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             ACTIONS
+                             ========================= -->
+
+                        <div class="ticket-form-actions">
+
+                            <button type="submit"
+                                    class="btn btn-primary ticket-create-button">
+
+                                <i class="bi bi-plus-circle"></i>
+                                Create Ticket
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary ticket-cancel-button">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RIGHT - WORKFLOW
+             ========================= -->
+
+        <div class="col-xl-4 col-lg-4">
+
+            <div class="workflow-card">
+
+                <!-- Workflow Header -->
+
+                <div class="workflow-card-header">
+
+                    <div class="workflow-header-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Ticket Workflow
+                        </h2>
+
+                        <p>
+                            Ticket lifecycle
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Workflow Body -->
+
+                <div class="workflow-card-body">
+
+
+                    <!-- OPEN -->
+
+                    <div class="workflow-item">
+
+                        <div class="workflow-marker workflow-open">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                        </div>
+
+                        <div class="workflow-details">
+
+                            <div class="workflow-name">
+                                Open
+                            </div>
+
+                            <div class="workflow-description">
+                                New ticket is created and waiting for action.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="workflow-connector"></div>
+
+
+                    <!-- IN PROGRESS -->
+
+                    <div class="workflow-item">
+
+                        <div class="workflow-marker workflow-progress">
+
+                            <i class="bi bi-arrow-repeat"></i>
+
+                        </div>
+
+                        <div class="workflow-details">
+
+                            <div class="workflow-name">
+                                In Progress
+                            </div>
+
+                            <div class="workflow-description">
+                                Developer or assigned team member is working on the issue.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="workflow-connector"></div>
+
+
+                    <!-- RESOLVED -->
+
+                    <div class="workflow-item">
+
+                        <div class="workflow-marker workflow-resolved">
+
+                            <i class="bi bi-check-lg"></i>
+
+                        </div>
+
+                        <div class="workflow-details">
+
+                            <div class="workflow-name">
+                                Resolved
+                            </div>
+
+                            <div class="workflow-description">
+                                The issue has been fixed by the assigned team member.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="workflow-connector"></div>
+
+
+                    <!-- CLOSED -->
+
+                    <div class="workflow-item">
+
+                        <div class="workflow-marker workflow-closed">
+
+                            <i class="bi bi-check-all"></i>
+
+                        </div>
+
+                        <div class="workflow-details">
+
+                            <div class="workflow-name">
+                                Closed
+                            </div>
+
+                            <div class="workflow-description">
+                                QA confirms that the ticket is completed.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Workflow Note -->
+
+                    <div class="workflow-note">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <span>
+                            The ticket starts as <strong>Open</strong> and progresses
+                            through the workflow as the team works on it.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK INFO -->
+
+            <div class="ticket-side-info">
+
+                <div class="side-info-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+
+                    <div class="side-info-title">
+                        Ticket Management
+                    </div>
+
+                    <div class="side-info-text">
+                        Tickets can be assigned to active team members
+                        and updated throughout their lifecycle.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    }
+</div>

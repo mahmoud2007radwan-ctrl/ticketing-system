@@ -1,0 +1,466 @@
+@model Shared.Models.UserEditViewModel
+
+@{
+    ViewData["Title"] = "Edit CreatedByUser";
+
+    var roleName = Model.Role.ToString();
+
+    if (roleName == "BusinessAnalyst")
+    {
+        roleName = "Business Analyst";
+    }
+}
+
+<div class="edit-user-page">
+
+    <!-- Page Header -->
+    <div class="page-header-custom">
+
+        <div>
+            <div class="page-eyebrow">
+                USER MANAGEMENT
+            </div>
+
+            <h1 class="page-title-custom">
+                <i class="bi bi-person-gear me-2"></i>
+                Edit User
+            </h1>
+
+            <p class="page-subtitle-custom">
+                Update account information, role and status.
+            </p>
+        </div>
+
+        <div>
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Back to Users
+
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- LEFT SIDE -->
+        <div class="col-xl-8">
+
+            <div class="content-card edit-form-card">
+
+                <!-- Card Header -->
+                <div class="content-card-header">
+
+                    <div class="card-header-icon">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="mb-1">
+                            User Information
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Modify the information associated with this account.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Form -->
+                <div class="p-4 p-lg-5">
+
+                    <form asp-action="Edit"
+                          method="post">
+
+                        <input type="hidden"
+                               asp-for="Id" />
+
+
+                        <!-- Validation -->
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger validation-summary mb-4">
+                        </div>
+
+
+                        <!-- User ID -->
+                        <div class="user-id-display mb-4">
+
+                            <span>
+                                User ID
+                            </span>
+
+                            <strong>
+                                #@Model.Id
+                            </strong>
+
+                        </div>
+
+
+                        <!-- Full Name -->
+                        <div class="form-section">
+
+                            <label asp-for="FullName"
+                                   class="form-label-custom">
+
+                                <i class="bi bi-person me-2"></i>
+                                Full Name
+
+                                <span class="required-star">*</span>
+
+                            </label>
+
+                            <input asp-for="FullName"
+                                   class="form-control form-control-custom"
+                                   placeholder="Enter user's full name" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger field-validation">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Email -->
+                        <div class="form-section">
+
+                            <label asp-for="Email"
+                                   class="form-label-custom">
+
+                                <i class="bi bi-envelope me-2"></i>
+                                Email Address
+
+                                <span class="required-star">*</span>
+
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control form-control-custom"
+                                   placeholder="example@company.com" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger field-validation">
+                            </span>
+
+                        </div>
+
+                        <!-- NEW PASSWORD -->
+
+                        <div class="mb-4">
+
+                            <label asp-for="NewPassword"
+                                   class="form-label fw-semibold">
+
+                                <i class="bi bi-key me-1"></i>
+                                New Password
+
+                            </label>
+
+                            <input asp-for="NewPassword"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Enter a new password" />
+
+                            <span asp-validation-for="NewPassword"
+                                  class="text-danger">
+                            </span>
+
+                            <div class="form-text">
+                                Leave this field empty to keep the current password.
+                                Minimum 6 characters.
+                            </div>
+
+                        </div>
+                        <!-- Role -->
+                        <div class="form-section">
+
+                            <label asp-for="Role"
+                                   class="form-label-custom">
+
+                                <i class="bi bi-shield-check me-2"></i>
+                                User Role
+
+                                <span class="required-star">*</span>
+
+                            </label>
+
+                            <select asp-for="Role"
+                                    class="form-select form-control-custom"
+                                    asp-items="Html.GetEnumSelectList<Shared.Enums.UserRole>()">
+                            </select>
+
+                            <div class="form-help">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Select the role that defines this user's responsibilities.
+                            </div>
+
+                            <span asp-validation-for="Role"
+                                  class="text-danger field-validation">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Account Status -->
+                        <div class="status-section">
+
+                            <div class="status-section-header">
+
+                                <div>
+                                    <label class="form-label-custom mb-1">
+
+                                        <i class="bi bi-toggle2-on me-2"></i>
+                                        Account Status
+
+                                    </label>
+
+                                    <div class="form-help">
+                                        Control whether this user can currently work with the system.
+                                    </div>
+                                </div>
+
+
+                                @if (Model.IsActive)
+                                {
+                                    <span class="status-badge status-active">
+                                        <i class="bi bi-circle-fill me-1"></i>
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">
+                                        <i class="bi bi-circle-fill me-1"></i>
+                                        Inactive
+                                    </span>
+                                }
+
+                            </div>
+
+
+                            <!-- Active Switch -->
+                            <label class="active-switch">
+
+                                <input asp-for="IsActive"
+                                       class="active-switch-input" />
+
+                                <span class="active-switch-slider"></span>
+
+                                <span class="active-switch-content">
+
+                                    @if (Model.IsActive)
+                                    {
+                                        <strong>
+                                            Active
+                                        </strong>
+
+                                        <small>
+                                            This user can access and work with the system.
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <strong>
+                                            Inactive
+                                        </strong>
+
+                                        <small>
+                                            This user is currently disabled.
+                                        </small>
+                                    }
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- Created Date -->
+                        <div class="form-section">
+
+                            <label class="form-label-custom">
+
+                                <i class="bi bi-calendar3 me-2"></i>
+                                Created Date
+
+                            </label>
+
+                            <div class="readonly-field">
+
+                                <i class="bi bi-calendar-event"></i>
+
+                                <span>
+                                    @Model.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                                </span>
+
+                            </div>
+
+                            <div class="form-help">
+                                <i class="bi bi-lock me-1"></i>
+                                This value is generated automatically and cannot be changed.
+                            </div>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="form-actions">
+
+                            <a asp-action="Details"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-outline-secondary btn-lg">
+
+                                Cancel
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-check-lg me-1"></i>
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="col-xl-4">
+
+            <!-- User Profile -->
+            <div class="content-card profile-card">
+
+                <div class="profile-card-top">
+
+                    <div class="large-user-avatar">
+                        @Model.FullName.Substring(0, 1).ToUpper()
+                    </div>
+
+                    <h3>
+                        @Model.FullName
+                    </h3>
+
+                    <a href="mailto:@Model.Email"
+                       class="profile-email">
+
+                        <i class="bi bi-envelope me-1"></i>
+                        @Model.Email
+
+                    </a>
+
+
+                    @if (Model.IsActive)
+                    {
+                        <span class="status-badge status-active mt-3">
+                            <i class="bi bi-circle-fill me-1"></i>
+                            Active Account
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="status-badge status-inactive mt-3">
+                            <i class="bi bi-circle-fill me-1"></i>
+                            Inactive Account
+                        </span>
+                    }
+
+                </div>
+
+
+                <!-- Account Details -->
+                <div class="profile-details">
+
+                    <div class="profile-details-title">
+                        <i class="bi bi-person-vcard me-2"></i>
+                        Account Details
+                    </div>
+
+
+                    <div class="profile-detail-row">
+
+                        <span>
+                            <i class="bi bi-shield me-2"></i>
+                            Role
+                        </span>
+
+                        <strong>
+                            @roleName
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-detail-row">
+
+                        <span>
+                            <i class="bi bi-hash me-2"></i>
+                            User ID
+                        </span>
+
+                        <strong>
+                            #@Model.Id
+                        </strong>
+
+                    </div>
+
+
+                    <div class="profile-detail-row">
+
+                        <span>
+                            <i class="bi bi-calendar3 me-2"></i>
+                            Created
+                        </span>
+
+                        <strong>
+                            @Model.CreatedDate.ToString("dd MMM yyyy")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Role Information -->
+                <div class="role-information">
+
+                    <div class="role-information-icon">
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            @roleName
+                        </strong>
+
+                        <p>
+                            This user's permissions and responsibilities
+                            are based on their assigned role.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

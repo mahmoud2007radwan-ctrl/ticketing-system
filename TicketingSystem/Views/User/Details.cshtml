@@ -1,0 +1,509 @@
+@model Shared.Models.UserEditViewModel
+
+@{
+    ViewData["Title"] = "CreatedByUser Details";
+
+    var roleName = Model.Role.ToString();
+
+    if (roleName == "BusinessAnalyst")
+    {
+        roleName = "Business Analyst";
+    }
+}
+
+<div class="user-details-page">
+
+    <!-- PAGE HEADER -->
+    <div class="details-page-header">
+
+        <div class="details-header-content">
+
+            <div class="details-eyebrow">
+                USER MANAGEMENT
+            </div>
+
+            <h1 class="details-page-title">
+                <i class="bi bi-person-vcard"></i>
+                User Details
+            </h1>
+
+            <p class="details-page-subtitle">
+                View account information, role and current status.
+            </p>
+
+        </div>
+
+
+        <div class="details-header-actions">
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary details-btn">
+
+                <i class="bi bi-pencil"></i>
+                Edit User
+
+            </a>
+
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary details-btn">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Users
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="details-layout">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="details-sidebar">
+
+
+            <!-- PROFILE CARD -->
+
+            <div class="details-profile-card">
+
+                <div class="profile-avatar">
+
+                    @Model.FullName.Substring(0, 1).ToUpper()
+
+                </div>
+
+
+                <h2 class="profile-name">
+                    @Model.FullName
+                </h2>
+
+
+                <a href="mailto:@Model.Email"
+                   class="profile-email">
+
+                    <i class="bi bi-envelope"></i>
+                    @Model.Email
+
+                </a>
+
+
+                <div class="profile-badges">
+
+                    <span class="role-badge professional-role">
+
+                        <i class="bi bi-person-badge"></i>
+
+                        @roleName
+
+                    </span>
+
+
+                    @if (Model.IsActive)
+                    {
+                        <span class="status-badge status-active">
+
+                            <span class="status-dot-small"></span>
+
+                            Active
+
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="status-badge status-inactive">
+
+                            <span class="status-dot-small"></span>
+
+                            Inactive
+
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT STATUS -->
+
+            <div class="details-card status-card">
+
+                <div class="details-card-header">
+
+                    <div class="details-card-icon status-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Account Status
+                        </h3>
+
+                        <p>
+                            Current account availability
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-card-body">
+
+                    @if (Model.IsActive)
+                    {
+                        <div class="account-status-message">
+
+                            <div class="account-status-icon active">
+
+                                <i class="bi bi-check-lg"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Account is active
+                                </strong>
+
+                                <p>
+                                    This user can currently work with the system.
+                                </p>
+
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="account-status-message">
+
+                            <div class="account-status-icon inactive">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Account is inactive
+                                </strong>
+
+                                <p>
+                                    This user currently cannot work with the system.
+                                </p>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="details-main">
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="details-card">
+
+                <div class="details-card-header">
+
+                    <div class="details-card-icon">
+
+                        <i class="bi bi-person-lines-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Account Information
+                        </h3>
+
+                        <p>
+                            Detailed information about this user account.
+                        </p>
+
+                    </div>
+
+
+                    <div class="account-id">
+
+                        ID #@Model.Id
+
+                    </div>
+
+                </div>
+
+
+                <div class="account-information">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <div class="information-content">
+
+                            <span class="information-label">
+                                Full Name
+                            </span>
+
+                            <strong class="information-value">
+                                @Model.FullName
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+
+                            <i class="bi bi-envelope"></i>
+
+                        </div>
+
+                        <div class="information-content">
+
+                            <span class="information-label">
+                                Email Address
+                            </span>
+
+                            <a href="mailto:@Model.Email"
+                               class="information-value information-link">
+
+                                @Model.Email
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+
+                            <i class="bi bi-person-badge"></i>
+
+                        </div>
+
+                        <div class="information-content">
+
+                            <span class="information-label">
+                                System Role
+                            </span>
+
+                            <span class="information-value">
+
+                                <span class="role-badge professional-role">
+                                    @roleName
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+
+                            <i class="bi bi-activity"></i>
+
+                        </div>
+
+                        <div class="information-content">
+
+                            <span class="information-label">
+                                Account Status
+                            </span>
+
+                            <span class="information-value">
+
+                                @if (Model.IsActive)
+                                {
+                                    <span class="status-badge status-active">
+
+                                        <span class="status-dot-small"></span>
+
+                                        Active
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">
+
+                                        <span class="status-dot-small"></span>
+
+                                        Inactive
+
+                                    </span>
+                                }
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CREATED DATE -->
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+
+                            <i class="bi bi-calendar3"></i>
+
+                        </div>
+
+                        <div class="information-content">
+
+                            <span class="information-label">
+                                Created Date
+                            </span>
+
+                            <strong class="information-value">
+                                @Model.CreatedDate.ToString("dd MMMM yyyy, hh:mm tt")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="details-card quick-actions-card">
+
+                <div class="details-card-header">
+
+                    <div class="details-card-icon">
+
+                        <i class="bi bi-lightning-charge"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Quick Actions
+                        </h3>
+
+                        <p>
+                            Manage this user account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="quick-action">
+
+                        <div class="quick-action-icon">
+
+                            <i class="bi bi-pencil"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Edit User
+                            </strong>
+
+                            <span>
+                                Update account information
+                            </span>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-action-arrow"></i>
+
+                    </a>
+
+
+                    <a asp-action="Delete"
+                       asp-route-id="@Model.Id"
+                       class="quick-action quick-action-danger">
+
+                        <div class="quick-action-icon">
+
+                            <i class="bi bi-trash"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Delete User
+                            </strong>
+
+                            <span>
+                                Permanently remove this account
+                            </span>
+
+                        </div>
+
+                        <i class="bi bi-chevron-right quick-action-arrow"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,263 @@
+@model IEnumerable<Shared.Models.CommentEditViewModel>
+
+@{
+    ViewData["Title"] = "Comments";
+}
+
+<div class="page-header-custom">
+
+    <div>
+        <div class="page-eyebrow">
+            COMMENT MANAGEMENT
+        </div>
+
+        <h1 class="page-title-custom">
+            <i class="bi bi-chat-left-text me-2"></i>
+            Comments
+        </h1>
+
+        <p class="page-subtitle-custom">
+            View and manage comments added to tickets.
+        </p>
+    </div>
+
+    <div>
+        <a asp-action="Create"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Comment
+
+        </a>
+    </div>
+
+</div>
+
+
+<div class="content-card">
+
+    <div class="content-card-header">
+
+        <div>
+            <h5 class="mb-1">
+                <i class="bi bi-chat-left-text me-2"></i>
+                Comment List
+            </h5>
+
+            <p class="text-muted mb-0">
+                View and manage all ticket comments.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table custom-table align-middle mb-0">
+
+            <thead>
+                <tr>
+
+                    <th>Ticket</th>
+
+                    <th>User</th>
+
+                    <th>Comment</th>
+
+                    <th>Created Date</th>
+
+                    <th class="text-end">
+                        Actions
+                    </th>
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                @if (!Model.Any())
+                {
+                    <tr>
+
+                        <td colspan="5">
+
+                            <div class="ticket-empty-state">
+
+                                <div class="ticket-empty-icon">
+
+                                    <i class="bi bi-chat-left-text"></i>
+
+                                </div>
+
+                                <h5>
+                                    No Comments Found
+                                </h5>
+
+                                <p>
+                                    There are currently no comments in the system.
+                                </p>
+
+                                <a asp-action="Create"
+                                   class="btn btn-primary">
+
+                                    <i class="bi bi-plus-lg me-1"></i>
+                                    Add Comment
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- Ticket -->
+
+                            <td>
+
+                                <div class="ticket-name-cell">
+
+                                    <div class="ticket-avatar">
+
+                                        <i class="bi bi-ticket-perforated"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="ticket-name">
+                                            Ticket #@item.Comment.TicketId
+                                        </div>
+
+                                        <div class="ticket-number">
+                                            @item.TicketTitle
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- User -->
+
+                            <td>
+
+                                <div class="ticket-user-id">
+
+                                    <span class="user-id-icon">
+
+                                        <i class="bi bi-person"></i>
+
+                                    </span>
+
+                                    <span>
+                                        @item.UserName
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Comment -->
+
+                            <td>
+
+                                <div class="comment-content-cell">
+
+                                    <div class="comment-icon">
+
+                                        <i class="bi bi-chat-left-text"></i>
+
+                                    </div>
+
+                                    <div class="comment-text">
+
+                                        @item.Comment.Content
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Created Date -->
+
+                            <td>
+
+                                <div class="ticket-date-cell">
+
+                                    <span class="ticket-date">
+                                        @item.Comment.CreatedDate.ToString("dd MMM yyyy")
+                                    </span>
+
+                                    <span class="ticket-time">
+                                        @item.Comment.CreatedDate.ToString("hh:mm tt")
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="ticket-action-buttons">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Comment.Id"
+                                       class="ticket-action view-action"
+                                       title="View">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </a>
+
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.Comment.Id"
+                                       class="ticket-action edit-action"
+                                       title="Edit">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.Comment.Id"
+                                       class="ticket-action delete-action"
+                                       title="Delete">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

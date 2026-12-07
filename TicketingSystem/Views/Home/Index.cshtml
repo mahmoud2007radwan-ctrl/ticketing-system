@@ -1,0 +1,441 @@
+﻿@using Shared.Enums;
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header-custom">
+
+    <div>
+        <div class="page-eyebrow">
+            TICKETING SYSTEM
+        </div>
+
+        <h1 class="page-title-custom">
+            Welcome to Ticketing System
+        </h1>
+
+        <p class="page-subtitle-custom">
+            Manage users, tickets, and comments from one simple workspace.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<div class="home-hero mb-4">
+
+    <div class="home-hero-content">
+
+        <div class="home-hero-icon">
+            <i class="bi bi-ticket-perforated"></i>
+        </div>
+
+        <div>
+
+            <div class="home-hero-eyebrow">
+                SUPPORT WORKSPACE
+            </div>
+
+            <h2>
+                Keep your support work organized
+            </h2>
+
+            <p>
+                Create and manage tickets, assign users, track progress,
+                and keep conversations connected to each ticket.
+            </p>
+
+            <div class="home-hero-actions">
+
+                <a asp-controller="Ticket"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-ticket-perforated me-2"></i>
+                    View Tickets
+
+                </a>
+                @{
+                    var loggedInRole = Context.Session.GetString("Role");
+
+                }
+
+                @if (loggedInRole == UserRole.QA.ToString())
+                {
+                    <a asp-controller="Ticket"
+                       asp-action="Create"
+                       class="btn btn-light">
+
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Create Ticket
+
+                    </a>
+                }
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODULES -->
+
+<div class="row g-4 mb-4">
+
+    <!-- USERS -->
+
+    <div class="col-md-4">
+
+        <div class="home-module-card h-100">
+
+            <div class="home-module-icon home-icon-user">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <h4>
+                User Management
+            </h4>
+
+            <p>
+                Manage system users, roles, email addresses,
+                and account status.
+            </p>
+            @if (Context.Session.GetString("Role") == "Admin")
+            {
+                <a asp-controller="User"
+                   asp-action="Index"
+                   class="home-module-link">
+
+                    Manage Users
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+            }
+        </div>
+
+    </div>
+
+
+    <!-- TICKETS -->
+
+    <div class="col-md-4">
+
+        <div class="home-module-card h-100">
+
+            <div class="home-module-icon home-icon-ticket">
+                <i class="bi bi-ticket-perforated"></i>
+            </div>
+
+            <h4>
+                Ticket Management
+            </h4>
+
+            <p>
+                Create tickets, assign developers,
+                update priorities, and track ticket status.
+            </p>
+
+            <a asp-controller="Ticket"
+               asp-action="Index"
+               class="home-module-link">
+
+                Manage Tickets
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMMENTS -->
+
+    <div class="col-md-4">
+
+        <div class="home-module-card h-100">
+
+            <div class="home-module-icon home-icon-comment">
+                <i class="bi bi-chat-left-text"></i>
+            </div>
+
+            <h4>
+                Comment Management
+            </h4>
+
+            <p>
+                Add comments to tickets and keep
+                communication organized.
+            </p>
+
+            <a asp-controller="Comment"
+               asp-action="Index"
+               class="home-module-link">
+
+                Manage Comments
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- WORKFLOW -->
+
+<div class="content-card mb-4">
+
+    <div class="content-card-header">
+
+        <div>
+
+            <h5 class="mb-1">
+                <i class="bi bi-diagram-3 me-2"></i>
+                Ticket Workflow
+            </h5>
+
+            <p class="text-muted mb-0">
+                Follow the ticket lifecycle from creation to completion.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="p-4">
+
+        <div class="home-workflow">
+
+            <!-- OPEN -->
+
+            <div class="home-workflow-step">
+
+                <div class="home-workflow-circle workflow-open">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Open
+                    </strong>
+
+                    <span>
+                        New ticket
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-workflow-line"></div>
+
+
+            <!-- IN PROGRESS -->
+
+            <div class="home-workflow-step">
+
+                <div class="home-workflow-circle workflow-progress">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        In Progress
+                    </strong>
+
+                    <span>
+                        Being worked on
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-workflow-line"></div>
+
+
+            <!-- RESOLVED -->
+
+            <div class="home-workflow-step">
+
+                <div class="home-workflow-circle workflow-resolved">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Resolved
+                    </strong>
+
+                    <span>
+                        Solution completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-workflow-line"></div>
+
+
+            <!-- CLOSED -->
+
+            <div class="home-workflow-step">
+
+                <div class="home-workflow-circle workflow-closed">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Closed
+                    </strong>
+
+                    <span>
+                        Ticket completed
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="content-card">
+
+    <div class="content-card-header">
+
+        <div>
+
+            <h5 class="mb-1">
+                <i class="bi bi-lightning-charge me-2"></i>
+                Quick Actions
+            </h5>
+
+            <p class="text-muted mb-0">
+                Common actions for working with the system.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="p-4">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <a asp-controller="User"
+                   asp-action="Create"
+                   class="home-action-card">
+
+                    <div class="home-action-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Add User
+                        </strong>
+
+                        <span>
+                            Create a new system user
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right home-action-arrow"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a asp-controller="Ticket"
+                   asp-action="Create"
+                   class="home-action-card">
+
+                    <div class="home-action-icon">
+                        <i class="bi bi-plus-square"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Create Ticket
+                        </strong>
+
+                        <span>
+                            Report a new issue
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right home-action-arrow"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a asp-controller="Comment"
+                   asp-action="Create"
+                   class="home-action-card">
+
+                    <div class="home-action-icon">
+                        <i class="bi bi-chat-left-dots"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Add Comment
+                        </strong>
+
+                        <span>
+                            Add a ticket comment
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right home-action-arrow"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

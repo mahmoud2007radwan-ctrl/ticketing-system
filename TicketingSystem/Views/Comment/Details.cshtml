@@ -1,0 +1,545 @@
+@model Shared.Models.CommentEditViewModel
+
+@{
+    ViewData["Title"] = "Comment Details";
+}
+
+<div class="page-header-custom">
+
+    <div>
+
+        <div class="page-eyebrow">
+            COMMENT MANAGEMENT
+        </div>
+
+        <h1 class="page-title-custom">
+            <i class="bi bi-chat-left-text me-2"></i>
+            Comment Details
+        </h1>
+
+        <p class="page-subtitle-custom">
+            View detailed information about this ticket comment.
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Comments
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="col-lg-8">
+
+        <div class="content-card">
+
+
+            <!-- HEADER -->
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-chat-left-text me-2"></i>
+
+                        Comment Information
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Detailed information about this comment.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span class="badge bg-light text-dark">
+
+                        Comment #@Model.Comment.Id
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4">
+
+
+                <!-- TICKET -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-ticket-perforated me-1"></i>
+
+                        Related Ticket
+
+                    </div>
+
+
+                    <div class="ticket-detail-user">
+
+                        <div class="ticket-detail-user-icon">
+
+                            <i class="bi bi-ticket-perforated"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="ticket-detail-user-title">
+
+                                Ticket #@Model.Comment.TicketId
+
+                            </div>
+
+                            <div class="ticket-detail-user-subtitle">
+
+                                @Model.TicketTitle
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- USER -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-person me-1"></i>
+
+                        Commented By
+
+                    </div>
+
+
+                    <div class="ticket-detail-user">
+
+                        <div class="ticket-detail-user-icon assigned">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="ticket-detail-user-title">
+
+                                @Model.UserName
+
+                            </div>
+
+                            <div class="ticket-detail-user-subtitle">
+
+                                Comment Author
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMMENT -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-chat-left-text me-1"></i>
+
+                        Comment
+
+                    </div>
+
+
+                    <div class="ticket-description-box">
+
+                        @Model.Comment.Content
+
+                    </div>
+
+                </div>
+
+
+                <!-- CREATED DATE -->
+
+                <div class="ticket-detail-section mb-0">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-calendar-event me-1"></i>
+
+                        Created Date
+
+                    </div>
+
+
+                    <div class="ticket-date-detail">
+
+                        <i class="bi bi-clock me-2"></i>
+
+                        @Model.Comment.CreatedDate.ToString("dd MMMM yyyy")
+
+                        <span class="text-muted ms-2">
+
+                            @Model.Comment.CreatedDate.ToString("hh:mm tt")
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="ticket-detail-actions mt-4">
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Comment.Id"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-pencil me-1"></i>
+
+                        Edit Comment
+
+                    </a>
+
+
+                    <a asp-action="Delete"
+                       asp-route-id="@Model.Comment.Id"
+                       class="btn btn-outline-danger">
+
+                        <i class="bi bi-trash me-1"></i>
+
+                        Delete Comment
+
+                    </a>
+
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Back to List
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="col-lg-4">
+
+
+        <!-- COMMENT SUMMARY -->
+
+        <div class="content-card mb-4">
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        Comment Summary
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Quick information
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4">
+
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        Comment ID
+
+                    </div>
+
+                    <strong>
+
+                        #@Model.Comment.Id
+
+                    </strong>
+
+                </div>
+
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        Ticket
+
+                    </div>
+
+                    <strong>
+
+                        #@Model.Comment.TicketId
+
+                    </strong>
+
+                </div>
+
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        Author
+
+                    </div>
+
+                    <strong>
+
+                        @Model.UserName
+
+                    </strong>
+
+                </div>
+
+
+                <div class="ticket-detail-section mb-0">
+
+                    <div class="ticket-detail-label">
+
+                        Created
+
+                    </div>
+
+                    <strong>
+
+                        @Model.Comment.CreatedDate.ToString("dd MMM yyyy")
+
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- COMMENT WORKFLOW -->
+
+        <div class="content-card">
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-list-check me-2"></i>
+
+                        Comment Workflow
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Comment lifecycle
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4">
+
+
+                <!-- WRITE -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-open">
+
+                        <i class="bi bi-pencil"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Write
+
+                        </div>
+
+                        <p>
+
+                            User writes a comment related to the ticket.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- SUBMIT -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-progress">
+
+                        <i class="bi bi-check-lg"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Submit
+
+                        </div>
+
+                        <p>
+
+                            The comment is saved to the system.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- TRACK -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-resolved">
+
+                        <i class="bi bi-chat-left-text"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Track
+
+                        </div>
+
+                        <p>
+
+                            The comment becomes part of the ticket history.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- COMPLETE -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-closed">
+
+                        <i class="bi bi-check-circle"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Complete
+
+                        </div>
+
+                        <p>
+
+                            The comment remains available for future reference.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

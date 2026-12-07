@@ -1,0 +1,717 @@
+@model Shared.Models.CommentEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Comment";
+}
+
+<!-- ========================================================= -->
+<!-- PAGE HEADER -->
+<!-- ========================================================= -->
+
+<div class="page-header-custom">
+
+    <div>
+
+        <div class="page-eyebrow">
+            COMMENT MANAGEMENT
+        </div>
+
+        <h1 class="page-title-custom">
+
+            <i class="bi bi-pencil-square me-2"></i>
+
+            Edit Comment
+
+        </h1>
+
+        <p class="page-subtitle-custom">
+
+            Update the information for this ticket comment.
+
+        </p>
+
+    </div>
+
+
+    <div>
+
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Back to Comment
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MAIN CONTENT -->
+<!-- ========================================================= -->
+
+<div class="row g-4">
+
+
+    <!-- ===================================================== -->
+    <!-- LEFT SIDE - EDIT FORM -->
+    <!-- ===================================================== -->
+
+    <div class="col-lg-8">
+
+        <div class="content-card">
+
+
+            <!-- ================================================= -->
+            <!-- CARD HEADER -->
+            <!-- ================================================= -->
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-chat-left-text me-2"></i>
+
+                        Comment Information
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Update the comment information below.
+
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span class="badge bg-light text-dark">
+
+                        Comment #@Model.Id
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- FORM -->
+            <!-- ================================================= -->
+
+            <div class="p-4">
+
+                <form asp-controller="Comment"
+                      asp-action="Edit"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <!-- Hidden ID -->
+
+                    <input type="hidden"
+                           asp-for="Id" />
+
+
+                    <!-- ================================================= -->
+                    <!-- VALIDATION SUMMARY -->
+                    <!-- ================================================= -->
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- TICKET -->
+                    <!-- ================================================= -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="TicketId"
+                               class="form-label ticket-edit-label">
+
+                            <i class="bi bi-ticket-perforated me-1"></i>
+
+                            Ticket
+
+                        </label>
+
+
+                        <select asp-for="TicketId"
+                                class="form-select">
+
+                            <option value="">
+
+                                -- Select Ticket --
+
+                            </option>
+
+
+                            @foreach (var ticket in Model.Tickets)
+                            {
+                                <option value="@ticket.Id">
+
+                                    #@ticket.Id - @ticket.Title
+
+                                </option>
+                            }
+
+                        </select>
+
+
+                        <span asp-validation-for="TicketId"
+                              class="text-danger">
+
+                        </span>
+
+
+                        <small class="text-muted">
+
+                            Select the ticket related to this comment.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- USER -->
+                    <!-- ================================================= -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="UserId"
+                               class="form-label ticket-edit-label">
+
+                            <i class="bi bi-person me-1"></i>
+
+                            User
+
+                        </label>
+
+
+                        <select asp-for="UserId"
+                                class="form-select">
+
+                            <option value="">
+
+                                -- Select User --
+
+                            </option>
+
+
+                            @foreach (var user in Model.Users)
+                            {
+                                <option value="@user.Id">
+
+                                    @user.FullName
+
+                                </option>
+                            }
+
+                        </select>
+
+
+                        <span asp-validation-for="UserId"
+                              class="text-danger">
+
+                        </span>
+
+
+                        <small class="text-muted">
+
+                            Select the active user who wrote the comment.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- COMMENT -->
+                    <!-- ================================================= -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="Content"
+                               class="form-label ticket-edit-label">
+
+                            <i class="bi bi-chat-left-text me-1"></i>
+
+                            Comment
+
+                        </label>
+
+
+                        <textarea asp-for="Content"
+                                  class="form-control ticket-description-input"
+                                  rows="7"
+                                  placeholder="Write your comment here..."></textarea>
+
+
+                        <span asp-validation-for="Content"
+                              class="text-danger">
+
+                        </span>
+
+
+                        <small class="text-muted">
+
+                            Update the comment content.
+                            Maximum 2000 characters.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- CREATED DATE -->
+                    <!-- ================================================= -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label ticket-edit-label">
+
+                            <i class="bi bi-calendar-event me-1"></i>
+
+                            Created Date
+
+                        </label>
+
+
+                        <div class="ticket-readonly-field">
+
+                            <i class="bi bi-clock me-2"></i>
+
+
+                            @Model.CreatedDate.ToString("dd MMMM yyyy")
+
+
+                            <span class="text-muted ms-2">
+
+                                @Model.CreatedDate.ToString("hh:mm tt")
+
+                            </span>
+
+                        </div>
+
+
+                        <small class="text-muted">
+
+                            The original creation date cannot be changed.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- ACTION BUTTONS -->
+                    <!-- ================================================= -->
+
+                    <div class="ticket-edit-actions">
+
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-check-lg me-1"></i>
+
+                            Save Changes
+
+                        </button>
+
+
+                        <a asp-action="Details"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-eye me-1"></i>
+
+                            View Comment
+
+                        </a>
+
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-x-lg me-1"></i>
+
+                            Cancel
+
+                        </a>
+
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- RIGHT SIDE -->
+    <!-- ===================================================== -->
+
+    <div class="col-lg-4">
+
+
+        <!-- ================================================= -->
+        <!-- COMMENT INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="content-card mb-4">
+
+
+            <!-- HEADER -->
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        Comment Information
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Current comment information.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="p-4">
+
+
+                <!-- COMMENT ID -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-hash me-1"></i>
+
+                        Comment ID
+
+                    </div>
+
+
+                    <strong>
+
+                        #@Model.Id
+
+                    </strong>
+
+                </div>
+
+
+                <!-- TICKET -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-ticket-perforated me-1"></i>
+
+                        Ticket
+
+                    </div>
+
+
+                    <strong>
+
+                        #@Model.TicketId
+
+                    </strong>
+
+
+                    <div class="text-muted small mt-1">
+
+                        @Model.TicketTitle
+
+                    </div>
+
+                </div>
+
+
+                <!-- USER -->
+
+                <div class="ticket-detail-section">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-person me-1"></i>
+
+                        User
+
+                    </div>
+
+
+                    <strong>
+
+                        @Model.UserName
+
+                    </strong>
+
+
+                    <div class="text-muted small mt-1">
+
+                        Comment Author
+
+                    </div>
+
+                </div>
+
+
+                <!-- CREATED DATE -->
+
+                <div class="ticket-detail-section mb-0">
+
+                    <div class="ticket-detail-label">
+
+                        <i class="bi bi-calendar-event me-1"></i>
+
+                        Created
+
+                    </div>
+
+
+                    <strong>
+
+                        @Model.CreatedDate.ToString("dd MMM yyyy")
+
+                    </strong>
+
+
+                    <div class="text-muted small mt-1">
+
+                        @Model.CreatedDate.ToString("hh:mm tt")
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- COMMENT WORKFLOW -->
+        <!-- ================================================= -->
+
+        <div class="content-card">
+
+
+            <!-- HEADER -->
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-list-check me-2"></i>
+
+                        Comment Workflow
+
+                    </h5>
+
+                    <p class="text-muted mb-0">
+
+                        Comment lifecycle
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WORKFLOW -->
+
+            <div class="p-4">
+
+
+                <!-- ================================================= -->
+                <!-- WRITE -->
+                <!-- ================================================= -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-open">
+
+                        <i class="bi bi-pencil"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Write
+
+                        </div>
+
+                        <p>
+
+                            Create a comment related to a ticket.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- ================================================= -->
+                <!-- SUBMIT -->
+                <!-- ================================================= -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-progress">
+
+                        <i class="bi bi-check-lg"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Submit
+
+                        </div>
+
+                        <p>
+
+                            Save the comment to the system.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- ================================================= -->
+                <!-- TRACK -->
+                <!-- ================================================= -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-resolved">
+
+                        <i class="bi bi-chat-left-text"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Track
+
+                        </div>
+
+                        <p>
+
+                            The comment becomes part of the ticket history.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- ================================================= -->
+                <!-- COMPLETE -->
+                <!-- ================================================= -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-closed">
+
+                        <i class="bi bi-check-circle"></i>
+
+                    </div>
+
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+
+                            Complete
+
+                        </div>
+
+                        <p>
+
+                            The comment remains available for reference.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- VALIDATION -->
+<!-- ========================================================= -->
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

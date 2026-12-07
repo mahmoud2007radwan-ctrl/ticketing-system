@@ -1,0 +1,841 @@
+@model Shared.Models.TicketEditViewModel
+
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<!-- PAGE HEADER -->
+
+<div class="page-header-custom">
+
+    <div>
+
+        <div class="page-eyebrow">
+            TICKET MANAGEMENT
+        </div>
+
+        <h1 class="page-title-custom">
+            <i class="bi bi-ticket-perforated me-2"></i>
+            Ticket Details
+        </h1>
+
+        <p class="page-subtitle-custom">
+            View ticket information and current status.
+        </p>
+
+    </div>
+
+    <div>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Tickets
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- MAIN INFORMATION -->
+
+    <div class="col-lg-8">
+
+        <div class="content-card">
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Ticket Information
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Details of ticket #@Model.Id
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4">
+
+                <!-- TITLE -->
+
+                <div class="ticket-detail-title">
+
+                    <div class="ticket-detail-icon">
+                        <i class="bi bi-ticket-perforated"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="ticket-detail-number">
+                            Ticket #@Model.Id
+                        </div>
+
+                        <h3>
+                            @Model.Title
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4" />
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="ticket-detail-section">
+
+                    <label class="ticket-detail-label">
+                        Description
+                    </label>
+
+                    <div class="ticket-description-box">
+
+                        @Model.Description
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRIORITY + STATUS -->
+
+                <div class="row g-4 mt-1">
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Priority
+                            </label>
+
+                            <div class="mt-2">
+
+                                @switch (Model.Priority)
+                                {
+                                    case Shared.Enums.TicketPriority.Low:
+
+                                        <span class="ticket-priority-badge priority-low">
+                                            <span class="priority-dot"></span>
+                                            Low
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketPriority.Medium:
+
+                                        <span class="ticket-priority-badge priority-medium">
+                                            <span class="priority-dot"></span>
+                                            Medium
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketPriority.High:
+
+                                        <span class="ticket-priority-badge priority-high">
+                                            <span class="priority-dot"></span>
+                                            High
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketPriority.Critical:
+
+                                        <span class="ticket-priority-badge priority-critical">
+                                            <span class="priority-dot"></span>
+                                            Critical
+                                        </span>
+
+                                        break;
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Status
+                            </label>
+
+                            <div class="mt-2">
+
+                                @switch (Model.Status)
+                                {
+                                    case Shared.Enums.TicketStatus.Open:
+
+                                        <span class="ticket-status-badge ticket-status-open">
+                                            <span class="status-dot"></span>
+                                            Open
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketStatus.InProgress:
+
+                                        <span class="ticket-status-badge ticket-status-progress">
+                                            <span class="status-dot"></span>
+                                            In Progress
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketStatus.Resolved:
+
+                                        <span class="ticket-status-badge ticket-status-resolved">
+                                            <span class="status-dot"></span>
+                                            Resolved
+                                        </span>
+
+                                        break;
+
+                                    case Shared.Enums.TicketStatus.Closed:
+
+                                        <span class="ticket-status-badge ticket-status-closed">
+                                            <span class="status-dot"></span>
+                                            Closed
+                                        </span>
+
+                                        break;
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- USER INFORMATION -->
+
+                <div class="row g-4 mt-1">
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Created By
+                            </label>
+
+                            <div class="ticket-detail-user">
+
+                                <div class="ticket-detail-user-icon">
+                                    <i class="bi bi-person"></i>
+                                </div>
+
+                                <div>
+
+                                    <div class="ticket-detail-user-title">
+                                        User #@Model.CreatedByUserId
+                                    </div>
+
+                                    <div class="ticket-detail-user-subtitle">
+                                        Ticket Creator
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Assigned To
+                            </label>
+
+                            @if (Model.AssignedToUserId != null)
+                            {
+                                <div class="ticket-detail-user">
+
+                                    <div class="ticket-detail-user-icon assigned">
+                                        <i class="bi bi-person-check"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <div class="ticket-detail-user-title">
+                                            User #@Model.AssignedToUserId
+                                        </div>
+
+                                        <div class="ticket-detail-user-subtitle">
+                                            Assigned User
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="unassigned-detail">
+
+                                    <i class="bi bi-person-dash me-2"></i>
+                                    Unassigned
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATES -->
+
+                <div class="row g-4 mt-1">
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Created Date
+                            </label>
+
+                            <div class="ticket-date-detail">
+
+                                <i class="bi bi-calendar3"></i>
+
+                                <span>
+                                    @Model.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="ticket-detail-section">
+
+                            <label class="ticket-detail-label">
+                                Last Updated
+                            </label>
+
+                            <div class="ticket-date-detail">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                @if (Model.UpdatedDate.HasValue)
+                                {
+                                    <span>
+                                        @Model.UpdatedDate.Value.ToString("dd MMM yyyy, hh:mm tt")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        Not updated yet
+                                    </span>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="ticket-detail-actions mt-4 pt-4">
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-pencil me-1"></i>
+                        Edit Ticket
+
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back to Tickets
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="col-lg-4">
+
+        <!-- CURRENT STATUS -->
+
+        <div class="content-card">
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        <i class="bi bi-activity me-2"></i>
+                        Current Status
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Ticket progress
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4 text-center">
+
+                <div class="ticket-large-status-icon">
+
+                    @if (Model.Status == Shared.Enums.TicketStatus.Open)
+                    {
+                        <i class="bi bi-circle"></i>
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.InProgress)
+                    {
+                        <i class="bi bi-arrow-repeat"></i>
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.Resolved)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-check-all"></i>
+                    }
+
+                </div>
+
+
+                <h4 class="mt-3 mb-2">
+
+                    @if (Model.Status == Shared.Enums.TicketStatus.Open)
+                    {
+                        @:Open
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.InProgress)
+                    {
+                        @:In Progress
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.Resolved)
+                    {
+                        @:Resolved
+                    }
+                    else
+                    {
+                        @:Closed
+                    }
+
+                </h4>
+
+
+                <p class="text-muted small mb-0">
+
+                    @if (Model.Status == Shared.Enums.TicketStatus.Open)
+                    {
+                        @:This ticket is waiting to be worked on.
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.InProgress)
+                    {
+                        @:A developer is currently working on this ticket.
+                    }
+                    else if (Model.Status == Shared.Enums.TicketStatus.Resolved)
+                    {
+                        @:The issue has been resolved and is ready for testing.
+                    }
+                    else
+                    {
+                        @:This ticket has been completed and closed.
+                    }
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- WORKFLOW -->
+
+        <div class="content-card mt-4">
+
+            <div class="content-card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        <i class="bi bi-diagram-3 me-2"></i>
+                        Ticket Workflow
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Ticket lifecycle
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="p-4">
+
+                <!-- OPEN -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-open">
+                        <i class="bi bi-plus-lg"></i>
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+                            Open
+                        </div>
+
+                        <p>
+                            New ticket is created.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- IN PROGRESS -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-progress">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+                            In Progress
+                        </div>
+
+                        <p>
+                            Developer is working on the issue.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- RESOLVED -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-resolved">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+                            Resolved
+                        </div>
+
+                        <p>
+                            Developer has completed the fix.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="workflow-line"></div>
+
+
+                <!-- CLOSED -->
+
+                <div class="workflow-step">
+
+                    <div class="workflow-circle workflow-closed">
+                        <i class="bi bi-check-all"></i>
+                    </div>
+
+                    <div class="workflow-content">
+
+                        <div class="workflow-title">
+                            Closed
+                        </div>
+
+                        <p>
+                            QA confirms the ticket is complete.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @*<div class="content-card mt-4">
+
+                <div class="content-card-header">
+
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="bi bi-chat-left-text me-2"></i>
+                            Comments
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Discussion and updates for this ticket.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="p-4">
+
+                    @if (!Model.Comments.Any())
+                    {
+                        <div class="ticket-empty-state">
+
+                            <div class="ticket-empty-icon">
+                                <i class="bi bi-chat-left-text"></i>
+                            </div>
+
+                            <h5>No Comments Yet</h5>
+
+                            <p>
+                                There are currently no comments for this ticket.
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var comment in Model.Comments
+                            .OrderBy(c => c.CreatedDate))
+                        {
+                            <div class="border rounded p-3 mb-3">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <strong>
+                                        <i class="bi bi-person me-1"></i>
+                                        @comment.CreatedByUser.FullName
+                                    </strong>
+
+                                    <small class="text-muted">
+                                        @comment.CreatedDate.ToString("dd MMM yyyy, hh:mm tt")
+                                    </small>
+
+                                </div>
+
+                                <p class="mb-0 mt-2">
+                                    @comment.Content
+                                </p>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+            </div>*@
+
+        <partial name="_TicketComments" model="@Model.Comments" />
+        <div class="content-card mt-4">
+
+            <div class="content-card-header">
+
+                <div>
+                    <h5 class="mb-1">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add Comment
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Add an update or explanation to this ticket.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="p-4">
+
+                <form asp-controller="Ticket"
+                      asp-action="AddComment"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="ticketId"
+                           value="@Model.Id" />
+
+                    <!-- CURRENT USER -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Commenting As
+                        </label>
+
+                        <div class="logged-user-box">
+
+                            <div class="logged-user-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="fw-semibold">
+                                    @Context.Session.GetString("FullName")
+                                </div>
+
+                                <small class="text-muted">
+                                    Current logged-in user
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMMENT -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Comment
+                        </label>
+
+                        <textarea name="content"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Write your update..."></textarea>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-chat-left-text me-1"></i>
+                        Add Comment
+
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+<button onclick="GetCommentsCount()"> Get Comments</button>
+<button onclick="window.location.reload()"> Refresh</button>
+
+<input id="commentsCount"/>
+
+
+
+
+
+<script>
+
+
+
+    function GetCommentsCount()
+    {
+        let id = '@Model.Id';
+
+        $.ajax({
+            url: "/Comment/GetCommentsCount?ticketId=" + id,
+            type: "GET",
+
+            success: function (result) {
+
+                $('#commentsCount').val(result);
+                $('#commentsCount').show();
+
+
+            },
+
+            error: function () {
+                alert("Request failed");
+            }
+        });
+
+    }
+
+
+
+
+
+</script>
+
+
+
